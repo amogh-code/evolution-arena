@@ -14,6 +14,7 @@
     { "src": "start/card.webp", "say": "Four strangers that learned to run" },
     { "src": "start/1.webp", "say": "Generation zero, asleep" },
     { "src": "start/2.webp", "say": "Eight families, one race" },
+    { "src": "start/crowd.webp", "say": "A hundred children, a few mistakes each" },
     { "src": "start/3.webp", "say": "The same animal at four sizes" }
   ],
   "use": [

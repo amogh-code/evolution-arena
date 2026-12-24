@@ -29,7 +29,7 @@ const engine = await Engine.load(wasm);
 await Promise.race([document.fonts.load('900 20px Anybody'), new Promise((r) => setTimeout(r, 1500))]);
 const stage = new Stage($('#stage'), engine, $('#tags'));
 stage.quality = lite ? 1.6 : 2; stage.resize();
-const judges = new Judges(wasm, Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 4) - 1)));
+const judges = new Judges(wasm, Math.max(1, Math.min(6, (navigator.hardwareConcurrency || 4) - 2)));
 
 let world = WORLDS[query.get('world')] ? query.get('world') : 'earth';
 let evo = null, mode = 'asleep', running = false, paused = false, looping = false, wait = 0, after = null, shownGen = 0, said = 0;
@@ -77,10 +77,14 @@ function headline() {
 
 function start(entries, options, then) { stage.asleep = false; stage.line(entries, options); wait = options?.hold ?? 0.7; after = then; }
 
+let next = null;
+const lineup = () => ({ evo, gen: evo.gen, record: evo.record.score, entries: [...evo.families].sort((a, b) => a.lane - b.lane).map((f) => ({ g: f.best.g, color: LANES[f.lane], tag: f.lane + 1, who: f.best })) });
+
 function arena() {
   mode = 'arena'; stage.close = 1; body.remove('trial', 'asleep', 'trying', 'told'); choices(); $('#card').hidden = true; $('#builder').hidden = true; stage.solo = null; stage.slide = 0;
-  shownGen = evo.gen; news.shift();
-  start([...evo.families].sort((a, b) => a.lane - b.lane).map((f) => ({ g: f.best.g, color: LANES[f.lane], tag: f.lane + 1, who: f.best })), { lanes: 8, record: evo.record.score }, () => { if (mode === 'arena') arena(); });
+  const now = next?.evo === evo ? next : lineup(); next = null;
+  shownGen = now.gen; news.shift();
+  start(now.entries, { lanes: 8, record: now.record }, () => { if (mode === 'arena') arena(); });
   headline(); running = true; evolve();
 }
 
@@ -309,6 +313,7 @@ stage.ontap = () => { if (mode === 'asleep') wakeUp(); else { body.remove('tryin
 stage.onstep = (r, f) => noise.step(r, f, stage.lanes);
 stage.onfinish = (rs) => {
   if (!body.contains('trial')) { const w = [...rs].sort((a, b) => b.dist - a.dist)[0]; if (w.dist > 0.3) crown(w); }
+  if ((mode === 'arena' || mode === 'first') && evo?.families.length === 8) { next = lineup(); stage.prepare(next.entries); }
   wait = -1; const f = after; setTimeout(() => { if (after === f && f) f(); }, body.contains('trial') ? 500 : 1300);
 };
 

@@ -9,7 +9,6 @@ import { SkinnedMesh, Skeleton, Bone, BufferGeometry, BufferAttribute, Matrix4, 
   MeshStandardMaterial } from '../vendor/three.js';
 import { decode, G } from './genome.js';
 
-const AROUND = 16, CAP = 6, BODY = 7;
 
 /* distance from a point to a round cone, and the direction away from it */
 function cone(p, l, out) {
@@ -69,7 +68,9 @@ function face(parts) {
   return best;
 }
 
-export function hatch(body, genome, color) {
+/* fine: false makes a lighter skin, for crowds */
+export function hatch(body, genome, color, fine = true) {
+  const [AROUND, CAP, BODY] = fine ? [16, 6, 7] : [10, 4, 4];
   const parts = body.parts, n = parts.length, unit = body.size.unit;
   const pos = [], nor = [], col = [], si = [], sw = [], idx = [];
   const kids = parts.map(() => []);

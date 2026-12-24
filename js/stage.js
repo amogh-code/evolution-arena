@@ -39,6 +39,7 @@ export class Stage {
     this.eye = new Vector3(6, 5, 12); this.look = new Vector3(1.5, 0.3, 0);
     this.az = 0; this.el = 0; this.zoom = 1; this.speed = 1; this.state = 'idle'; this.clock = 0;
     this.listen();
+    this.nest = new Map(); this.eggs = [];
     this.resize(); new ResizeObserver(() => this.resize()).observe(canvas.parentElement);
   }
 
@@ -116,7 +117,7 @@ export class Stage {
    * They stand there, looking about, until gun().
    */
   line(entries, { lanes = entries.length, crowd = false, record = -99, seconds = 10, spacing = LANE } = {}) {
-    this.clear();
+    this.clear(); this.eggs = [];
     this.crowd = crowd; this.spacing = crowd ? spacing : LANE;
     if (this.lanes !== lanes || !this.numbers.length || this.paintedFor !== this.portrait) { this.lanes = lanes; this.uniforms.uLanes.value = lanes; this.paintNumbers(); this.paintedFor = this.portrait; }
     this.uniforms.uRecord.value = record; this.uniforms.uPlain.value = crowd ? 0 : 0;
@@ -125,7 +126,7 @@ export class Stage {
       const body = this.engine.grow(e.g, env);
       if (!body) return;
       const w = this.engine.place(i, body, env);
-      const mesh = hatch(body, e.g, e.color);
+      const mesh = this.nest.get(e.g + e.color) || hatch(body, e.g, e.color, !crowd); this.nest.delete(e.g + e.color);
       this.engine.x.write_pose(w); measure(mesh, this.engine.pose);
       this.scene.add(mesh);
       const z = crowd || e.place ? e.z : ((lanes - 1) / 2 - i) * LANE;
@@ -133,9 +134,18 @@ export class Stage {
       if (!crowd && this.labels) this.label(run);
       this.runners.push(run);
     });
+    for (const m of this.nest.values()) { m.geometry.dispose(); m.skeleton.dispose(); }
+    this.nest.clear();
     this.state = 'line'; this.stroll = 0; this.wait = 0; this.elapsed = 0; this.seconds = seconds;
     this.draw(0, true);
     return this.runners;
+  }
+
+  /* skins for the next race are made one per screen frame, so the change of line-up never stutters */
+  prepare(entries) { this.eggs = entries.filter((e) => !this.nest.has(e.g + e.color)); }
+  brood() {
+    const e = this.eggs.shift(); if (!e) return;
+    const body = this.engine.grow(e.g, { ...worldEnv(this.worldName), ...e.env }); if (body) this.nest.set(e.g + e.color, hatch(body, e.g, e.color));
   }
 
   gun() { if (this.state === 'line') this.state = 'race'; }
@@ -177,6 +187,7 @@ export class Stage {
       this.clock = Math.min(this.clock + dt * this.speed, 6 / 60);
       while (this.clock >= 1 / 60) { this.clock -= 1 / 60; this.tick(); }
     }
+    if (this.eggs.length) this.brood();
     this.draw(dt);
   }
 
