@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Evolution Arena</title>
+<meta name="description" content="Random bodies race for ten seconds. The best have children. Watch flopping turn into running.">
+<meta name="theme-color" content="#1c3f9e">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/app.js">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="asleep">
+<main id="field">
+  <div id="view"><canvas id="stage" aria-label="The track. Drag to look around."></canvas><div id="tags"></div></div>
+  <header id="top">
+    <h1 id="say" aria-live="polite">Wake them up.</h1>
+    <p id="sub">Eight random bodies. Nobody designed them.</p>
+    <div id="choices"></div>
+  </header>
+  <nav id="worlds" aria-label="Choose a world"></nav>
+  <aside id="tries" aria-label="Try something"></aside>
+  <section id="card" hidden>
+    <button class="x" data-close aria-label="Close"></button>
+    <h2></h2><p class="latin"></p>
+    <canvas id="gait" width="560" height="150" aria-label="Which foot is on the ground, over time"></canvas>
+    <div class="row"><button data-do="line">Race its ancestors</button><button data-do="share">Copy link</button></div>
+  </section>
+  <section id="know" hidden aria-label="Now you know">
+    <h2>Now you know:</h2>
+    <p>Copy with mistakes, keep the best, repeat. That is enough to invent a walk.</p>
+    <p>Most mistakes hurt. Without choosing, they pile up.</p>
+    <p>Fit means fit for one place and one size.</p>
+    <button class="main" data-do="known">Keep evolving</button>
+  </section>
+  <section id="builder" hidden>
+    <button class="x" data-close aria-label="Close"></button>
+    <div id="knobs"></div>
+    <button class="main" data-do="teach">Teach it to walk</button>
+  </section>
+</main>
+<footer id="bar">
+  <div id="controls">
+    <button id="go" class="main">Wake them up</button>
+    <button id="pause" class="icon" aria-label="Pause"></button>
+    <button id="fast" class="icon" aria-label="Speed">1x</button>
+    <button id="open" class="icon phone">Try things</button>
+    <button id="hush" class="icon" aria-label="Sound"></button>
+  </div>
+  <canvas id="chart" tabindex="0" role="img" aria-label="Metres in ten seconds, by generation, for each family. Press Enter to race the chosen generation."></canvas>
+</footer>
+<script type="module" src="js/app.js"></script>
+<script src="https://amogh-code.github.io/signature.js" data-ink="light" defer></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "title": "Evolution Arena",
+  "words": "Accidental athletes",
+  "line": "Wake eight random bodies on a racetrack and watch their descendants learn to run.",
+  "section": "earth",
+  "wow": 3,
+  "play": "play.html",
+  "what": [
+    "Eight random bodies wake up on a racetrack, and evolution teaches their descendants to run.",
+    "Nobody draws the animals or teaches them to move. Each one gets ten seconds. The ones that get farthest have children, every child is copied with a few mistakes, and the next race starts. Bodies and nerves evolve together, so legs, tails and gaits appear that nobody planned.",
+    "Along the way you can race a champion against its own ancestors, blow it up to three tonnes, send it to Jupiter, give it 100 children, let it be copied badly 80 times, or build your own animal and let evolution find a way to move it."
+  ],
+  "pictures": [
+    { "src": "start/card.webp", "say": "Four strangers that learned to run" },
+    { "src": "start/1.webp", "say": "Generation zero, asleep" },
+    { "src": "start/2.webp", "say": "Eight families, one race" },
+    { "src": "start/3.webp", "say": "The same animal at four sizes" }
+  ],
+  "use": [
+    "Tap “Wake them up”. The first race is mostly falling over.",
+    "Keep watching. Each race shows the newest generation, and the chart below follows all eight families.",
+    "Tap an animal to see its footsteps. Tap the chart to race any past generation again.",
+    "Drag an animal to pull it about, or drag the track to look around.",
+    "Try the six experiments, and guess before you press Go."
+  ],
+  "built": [
+    "Every animal is a string of letters, one letter per gene. The string describes a tree of limbs: how long, how thick, mirrored or repeated, how each joint swings, and how it reacts to tipping over or touching the ground. An animal fits in a link, so a champion can be sent to a friend and runs exactly the same race there.",
+    "The physics was written from scratch in C and compiled to a 26 KB file that runs in the browser. Limbs have weight and inertia, feet grip and slip, and muscles tire of speed the way real ones do: the faster they shorten, the less they pull.",
+    "Your computer’s spare processor cores hold the races you don’t see, well over a hundred in every generation. The same starting number always gives the same history, whichever computer runs it.",
+    "New body shapes start out clumsy, because their nerves belong to the old body. So they grow up in a nursery and only face the adults after a few generations. When a family falls hopelessly behind it dies out, and a stranger takes its lane.",
+    "Every rule closes a loophole. Distance counts from the hindmost point, as in the long jump, so falling forward earns nothing. Everyone weighs the same 30 kilograms. Animals must stay in their lane and off their backs."
+  ],
+  "stack": [
+    { "name": "C and WebAssembly", "why": "the physics engine, written for this project" },
+    { "name": "Web Workers", "why": "race a whole generation at once on spare processor cores" },
+    { "name": "three.js", "why": "draws the track and the animals" },
+    { "name": "Web Audio API", "why": "makes every footstep from the force of that foot" },
+    { "name": "Anybody", "why": "the stretchy typeface, by Tyler Finck" }
+  ],
+  "research": [
+    { "text": "Showed that bodies and brains can evolve together from random starts, and that evolution will happily cheat by falling over. That is why distance here is measured from the hindmost point.", "source": "Karl Sims, Evolving Virtual Creatures, 1994", "url": "https://www.cs.swarthmore.edu/~meeden/DevelopmentalRobotics/sims.pdf" },
+    { "text": "New bodies need time to learn before they are judged, or evolution stops trying new bodies. The nursery comes from this.", "source": "Nick Cheney and others, Scalable co-optimization of morphology and control in embodied machines, 2018", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030623" },
+    { "text": "A way to keep jointed bodies together by correcting positions in many small steps. The physics engine is built on it.", "source": "Matthias Müller, Miles Macklin and others, Detailed Rigid Body Simulation with Extended Position Based Dynamics, 2020", "url": "https://matthias-research.github.io/pages/publications/PBDBodies.pdf" },
+    { "text": "Why a giant would break its legs. The size experiment lets you watch it.", "source": "J. B. S. Haldane, On Being the Right Size, 1926", "url": "https://www.cs.utexas.edu/~witchel/380L/papers/right-size.html" }
+  ],
+  "limits": [
+    "Distance in ten seconds is all that counts. There is no food, no danger and no growing up, so these animals become sprinters, not survivors.",
+    "Evolution is luck as well as choice. In our long runs on Earth the best animal after 150 generations ran anywhere from 11 to 32 metres.",
+    "Many champions hop, pounce or gallop on their bellies instead of walking the way a dog does.",
+    "The crowd experiment uses 40 children on a phone and 100 on a laptop.",
+    "It has been tested in Chromium at laptop and phone sizes, not yet in Safari or on a real phone."
+  ],
+  "know": [
+    "Copy with mistakes, keep the best, repeat. That is enough to invent a walk.",
+    "Most mistakes hurt. Without choosing, they pile up.",
+    "Fit means fit for one place and one size."
+  ]
+}
