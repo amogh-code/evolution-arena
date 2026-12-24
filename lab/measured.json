@@ -72,6 +72,60 @@
   "copy80": 0
  },
  {
+  "run": "earth-5",
+  "metres": 17.19,
+  "better": 0,
+  "size": [
+   6,
+   23.6,
+   3.4,
+   0
+  ],
+  "away": {
+   "earth": 17.2,
+   "moon": 0.3,
+   "mars": 1.8,
+   "jupiter": 2.3
+  },
+  "copy80": 0.04
+ },
+ {
+  "run": "earth-6",
+  "metres": 12.69,
+  "better": 0,
+  "size": [
+   0,
+   8.8,
+   0.2,
+   0.2
+  ],
+  "away": {
+   "earth": 12.7,
+   "moon": 0,
+   "mars": 0.1,
+   "jupiter": 0.9
+  },
+  "copy80": 0
+ },
+ {
+  "run": "jupiter-1",
+  "metres": 13.68,
+  "better": 3.7,
+  "size": [
+   22.5,
+   26.3,
+   8.6,
+   2.7
+  ],
+  "away": {
+   "earth": 0.6,
+   "moon": 0.2,
+   "mars": 0.2,
+   "jupiter": 13.7
+  },
+  "copy80": 0
+ },
+ {
   "run": "mars-1",
   "metres": 18.83,
   "better": 0,
@@ -86,6 +140,24 @@
    "moon": 8.6,
    "mars": 18.8,
    "jupiter": 0.1
+  },
+  "copy80": 0
+ },
+ {
+  "run": "mars-2",
+  "metres": 14.63,
+  "better": 0.3,
+  "size": [
+   2.4,
+   17.4,
+   1.4,
+   4.9
+  ],
+  "away": {
+   "earth": 3.3,
+   "moon": 1.7,
+   "mars": 14.6,
+   "jupiter": 0
   },
   "copy80": 0
  },
@@ -106,5 +178,23 @@
    "jupiter": 0
   },
   "copy80": 0
+ },
+ {
+  "run": "moon-2",
+  "metres": 11,
+  "better": 0,
+  "size": [
+   0,
+   11.3,
+   2.7,
+   0
+  ],
+  "away": {
+   "earth": 0.6,
+   "moon": 11,
+   "mars": 2.5,
+   "jupiter": 0.7
+  },
+  "copy80": 1.48
  }
 ]
